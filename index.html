@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelvin Yeung, Australian-qualified lawyer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FFFFFF;
+    --cream-dark: #F2F5F2;
+    --cream-border: #D4DDD4;
+    --ink: #1F2020;
+    --ink-mid: #484C48;
+    --ink-light: #868C86;
+    --accent: #2D5A3D;
+    --accent-light: #5C8C6A;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cream-border);
+    padding: 0 2.5rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-name {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-mid);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* LAYOUT */
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  section { padding: 5rem 0; border-bottom: 1px solid var(--cream-border); }
+  section:last-child { border-bottom: none; }
+
+  /* HERO */
+  #hero {
+    padding-top: 9rem;
+    padding-bottom: 5rem;
+  }
+
+  .hero-top {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    margin-bottom: 3rem;
+  }
+
+  .hero-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .hero-photo {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 6px;
+    background: var(--cream-dark);
+    border: 1px solid var(--cream-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hero-photo svg { opacity: 0.35; }
+
+  .hero-photo-label {
+    font-size: 11px;
+    color: var(--ink-light);
+    letter-spacing: 0.04em;
+  }
+
+  .hero-identity { padding-top: 0; }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: 58px;
+    font-weight: 500;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cream-dark);
+    border: 1px solid var(--cream-border);
+    border-radius: 99px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--ink-mid);
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #5C8C6A;
+    flex-shrink: 0;
+  }
+
+  .hero-bio-col { padding-top: 0.25rem; }
+
+  .hero-bio {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink-mid);
+  }
+
+  .hero-bio p { margin-bottom: 1rem; }
+  .hero-bio p:last-child { margin-bottom: 0; }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 99px;
+    border: 1px solid var(--cream-border);
+    color: var(--ink-mid);
+    background: transparent;
+    letter-spacing: 0.02em;
+  }
+
+  /* HORIZONTAL TIMELINE */
+  .h-timeline {
+    position: relative;
+    padding-top: 2rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .h-timeline-track {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    min-width: 700px;
+    padding-bottom: 0.5rem;
+  }
+
+  .h-timeline-track::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--cream-border);
+  }
+
+  .h-tl-item {
+    flex: 1;
+    position: relative;
+    padding-top: 1.25rem;
+    padding-right: 0.75rem;
+    min-width: 0;
+  }
+
+  .h-tl-dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1.5px solid var(--cream-border);
+    transform: translateY(1px);
+  }
+
+  .h-tl-dot.active {
+    background: #2D5A3D;
+    border-color: #2D5A3D;
+  }
+
+  .h-tl-year {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    color: var(--ink-light);
+    margin-bottom: 3px;
+    white-space: nowrap;
+  }
+
+  .h-tl-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 2px;
+  }
+
+  .h-tl-sub {
+    font-size: 11px;
+    color: var(--ink-light);
+    line-height: 1.4;
+  }
+
+  .h-tl-tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 99px;
+    margin-top: 5px;
+    border: 1px solid var(--cream-border);
+    color: var(--ink-light);
+  }
+
+  .h-tl-tag.law { border-color: var(--accent-light); color: var(--accent); }
+  .h-tl-tag.data { border-color: #A0B4C8; color: #4A6880; }
+
+  /* SECTION HEADERS */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    white-space: nowrap;
+  }
+
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--cream-border);
+  }
+
+  /* EXPERIENCE */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--cream-border);
+  }
+
+  .exp-item:first-child { padding-top: 0; }
+  .exp-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .exp-meta {}
+
+  .exp-date {
+    font-size: 12px;
+    color: var(--ink-light);
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.02em;
+  }
+
+  .exp-org {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-mid);
+  }
+
+  .exp-location {
+    font-size: 12px;
+    color: var(--ink-light);
+    margin-top: 2px;
+  }
+
+  .exp-content {}
+
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+
+  .exp-desc {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ink-mid);
+  }
+
+  /* TWO-COLUMN PROSE LAYOUT (admissions, education, certifications) */
+  .prose-section {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 2rem;
+  }
+
+  .prose-entries { }
+
+  .prose-entry {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--cream-border);
+  }
+
+  .prose-entry:first-child { padding-top: 0; }
+  .prose-entry:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .prose-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .prose-title.highlight { color: var(--accent); }
+
+  .prose-sub {
+    font-size: 13px;
+    color: var(--ink-light);
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: var(--cream-border);
+  }
+
+  .tl-item {
+    position: relative;
+    padding-bottom: 1.75rem;
+  }
+
+  .tl-item:last-child { padding-bottom: 0; }
+
+  .tl-dot {
+    position: absolute;
+    left: -1.75rem;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1.5px solid var(--cream-border);
+  }
+
+  .tl-dot.active {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .tl-year {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink-light);
+    margin-bottom: 2px;
+  }
+
+  .tl-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 1px;
+  }
+
+  .tl-sub {
+    font-size: 13px;
+    color: var(--ink-light);
+  }
+
+  .tl-tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-top: 4px;
+    border: 1px solid var(--cream-border);
+    color: var(--ink-light);
+  }
+
+  .tl-tag.law { border-color: var(--accent-light); color: var(--accent); }
+  .tl-tag.data { border-color: #A0B4C8; color: #4A6880; }
+
+  /* WRITING SAMPLE */
+  .writing-card {
+    background: var(--cream-dark);
+    border: 1px solid var(--cream-border);
+    border-radius: 10px;
+    padding: 2rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .writing-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    margin-right: 0.25rem;
+  }
+
+  .writing-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    flex: 1;
+  }
+
+  .writing-info {}
+
+  .writing-type {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-bottom: 0.4rem;
+  }
+
+  .writing-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 0.5rem;
+  }
+
+  .writing-desc {
+    font-size: 13px;
+    color: var(--ink-light);
+  }
+
+  .writing-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid var(--accent-light);
+    border-radius: 6px;
+    padding: 9px 18px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .writing-download:hover {
+    background: var(--accent);
+    color: var(--cream);
+    border-color: var(--accent);
+  }
+
+  /* CONTACT */
+  .nav-linkedin {
+    display: flex;
+    align-items: center;
+    color: var(--ink-mid);
+    transition: color 0.2s;
+  }
+  .nav-linkedin:hover { color: var(--accent); }
+
+  .contact-reveal {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .contact-hidden {
+    font-size: 14px;
+    color: var(--ink);
+    display: none;
+  }
+
+  .contact-hidden.visible {
+    display: inline;
+  }
+
+  .contact-hidden a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .contact-hidden a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .reveal-btn {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--accent-light);
+    border-radius: 99px;
+    padding: 3px 12px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .reveal-btn:hover {
+    background: var(--accent);
+    color: var(--cream);
+    border-color: var(--accent);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .contact-item {
+    padding: 1.5rem;
+    border: 1px solid var(--cream-border);
+    border-radius: 8px;
+  }
+
+  .contact-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-value {
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .contact-value a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .contact-value a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  /* FOOTER */
+  footer {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-light);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.35s; }
+  .delay-4 { animation-delay: 0.5s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    nav { padding: 0 1.25rem; }
+    .nav-name { display: none; }
+    .nav-links { width: 100%; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .nav-links a { font-size: 12px; letter-spacing: 0.02em; }
+    main { padding: 0 1.25rem; }
+
+    #hero { padding-top: 7rem; }
+
+    .hero-top {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .hero-left-col { flex-direction: row; align-items: center; gap: 1.25rem; }
+    .hero-photo { width: 80px; aspect-ratio: 3 / 4; }
+    .hero-name { font-size: 44px; }
+
+    .exp-item {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+
+    .admit-grid { grid-template-columns: 1fr; }
+    .prose-section { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+
+    .writing-card {
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Kelvin Yeung</span>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#admissions">Qualifications</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://www.linkedin.com/in/kelvinkyeung/" target="_blank" rel="noopener noreferrer" class="nav-linkedin" aria-label="LinkedIn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-top">
+      <div class="hero-left-col">
+        <img src="headshot.jpg" alt="Kelvin Yeung" class="hero-photo fade-up delay-1" style="object-fit:cover;">
+        <div class="hero-identity fade-up delay-2">
+          <p class="hero-eyebrow">Australian-qualified lawyer</p>
+          <h1 class="hero-name">Kelvin<br>Yeung</h1>
+          <div class="hero-status">
+            <span class="status-dot"></span>
+            Seeking articles
+          </div>
+        </div>
+      </div>
+      <div class="hero-bio-col fade-up delay-3">
+        <div class="hero-bio">
+          <p>I am a commercially trained, Australian-qualified lawyer seeking articles in British Columbia or Ontario. My background spans corporate and commercial contracting, regulatory compliance, and privacy law, built through in-house roles in Australia and Canada.</p>
+          <p>I completed my Juris Doctor at the University of Sydney and hold a Bachelor of Arts from Simon Fraser University in Vancouver. After practising in Australia, I completed the NCA requirements in 2025 and am now focused on building my career in Canadian law.</p>
+          <p>Between legal roles, I worked in data analytics and compliance at Uber and KPMG Australia. That experience — across regulatory reporting, privacy frameworks, and contract lifecycle management — informs how I approach legal problems and gives me a working technical literacy that I bring to transactional and regulatory work.</p>
+        </div>
+        <div class="hero-tags">
+          <span class="tag">Corporate &amp; Commercial</span>
+          <span class="tag">Regulatory Compliance</span>
+          <span class="tag">Privacy &amp; Data</span>
+          <span class="tag">NCA — 2025</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="h-timeline fade-up delay-4">
+      <div class="h-timeline-track">
+        <div class="h-tl-item">
+          <div class="h-tl-dot"></div>
+          <p class="h-tl-year">Prior</p>
+          <p class="h-tl-title">Juris Doctor</p>
+          <p class="h-tl-sub">University of Sydney</p>
+        </div>
+        <div class="h-tl-item">
+          <div class="h-tl-dot"></div>
+          <p class="h-tl-year">2021</p>
+          <p class="h-tl-title">Admitted — NSW Supreme Court</p>
+          <p class="h-tl-sub">Australia</p>
+        </div>
+        <div class="h-tl-item">
+          <div class="h-tl-dot"></div>
+          <p class="h-tl-year">2021</p>
+          <p class="h-tl-title">Graduate Lawyer</p>
+          <p class="h-tl-sub">AGL Energy</p>
+        </div>
+        <div class="h-tl-item">
+          <div class="h-tl-dot"></div>
+          <p class="h-tl-year">2022</p>
+          <p class="h-tl-title">Admitted — High Court of Australia</p>
+          <p class="h-tl-sub"></p>
+        </div>
+        <div class="h-tl-item">
+          <div class="h-tl-dot"></div>
+          <p class="h-tl-year">2024</p>
+          <p class="h-tl-title">Legal Assistant</p>
+          <p class="h-tl-sub">Mr. Lube + Tires</p>
+        </div>
+        <div class="h-tl-item">
+          <div class="h-tl-dot"></div>
+          <p class="h-tl-year">2025</p>
+          <p class="h-tl-title">NCA Certificate</p>
+          <p class="h-tl-sub">Federation of Law Societies</p>
+        </div>
+        <div class="h-tl-item">
+          <div class="h-tl-dot"></div>
+          <p class="h-tl-year">2026</p>
+          <p class="h-tl-title">President</p>
+          <p class="h-tl-sub">DKE Alumni Association</p>
+        </div>
+        <div class="h-tl-item">
+          <div class="h-tl-dot active"></div>
+          <p class="h-tl-year">2026</p>
+          <p class="h-tl-title">LPP Candidate</p>
+          <p class="h-tl-sub">Law Practice Program</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-header">
+      <span class="section-label">Experience</span>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">Aug 2026 – Present</p>
+        <p class="exp-org">Law Practice Program</p>
+        <p class="exp-location">Canada</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-role">LPP Candidate</p>
+        <p class="exp-desc">Advising simulated clients on business structure options and incorporation, including drafting a share purchase agreement, non-competition agreement, and supporting legal memorandum for a business acquisition file. Managing a corporate closing from due diligence through execution, including reviewing minute books and corporate profile reports, drafting closing agendas, and preparing ratifying resolutions. Conducting a civil litigation file from intake through discovery, drafting pleadings and a legal memorandum, and preparing for and conducting examinations for discovery.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">May 2026 – Present</p>
+        <p class="exp-org">DKE Tau Beta Alumni Association</p>
+        <p class="exp-location">Canada</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-role">President</p>
+        <p class="exp-desc">Leading a not-for-profit society governed by the Societies Act (BC), chairing board and general meetings and advising directors on corporate governance, bylaw interpretation, and statutory compliance. Co-drafted the Constitution and Bylaws; drafted board resolutions and the inaugural AGM agenda and minutes, covering director elections and ratification of pre-incorporation acts. Maintaining corporate records, the member register, and the minute book through a self-built member portal.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">Nov 2024 – Apr 2025</p>
+        <p class="exp-org">Mr. Lube + Tires</p>
+        <p class="exp-location">Canada</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-role">Legal Assistant</p>
+        <p class="exp-desc">Prepared lease agreements and disclosure materials for high-value sites, ensuring adherence to statutory franchise requirements and internal standards. Oversaw contractual compliance and renewal cycles for a nationwide franchise network, supporting senior counsel during complex negotiations. Deployed Ironclad CLM to enhance audit reliability and data integrity for franchise-related due diligence processes.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">Jan 2023 – Aug 2024</p>
+        <p class="exp-org">Uber</p>
+        <p class="exp-location">Australia</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-role">Data Analyst</p>
+        <p class="exp-desc">Analysed high-volume incident data to flag compliance risks and streamline internal review workflows, reducing escalation backlog by 30%. Built SQL queries to automate data pulls for regulatory investigations, cutting manual review time by two hours per case. Built internal reporting tools that improved the accuracy of user data analysis by 90%, strengthening audit reliability.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">May 2022 – Dec 2022</p>
+        <p class="exp-org">Uber</p>
+        <p class="exp-location">Australia</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-role">Regulatory Operations Associate</p>
+        <p class="exp-desc">Reviewed and enhanced regulatory procedures to ensure compliance with statutory and internal risk frameworks. Designed data collection processes for small claims and employment disputes, ensuring audit-ready records for regulatory submissions. Conducted compliance gap analysis and prepared formal audit findings for submission to regulatory authorities, supporting Uber's response to national and state government inquiries.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">Apr 2021 – Mar 2022</p>
+        <p class="exp-org">AGL Energy</p>
+        <p class="exp-location">Australia</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-role">Graduate Lawyer</p>
+        <p class="exp-desc">Drafted and reviewed commercial contracts for the energy sector, identifying regulatory and commercial risks and preparing agreements for negotiation and execution. Advised internal stakeholders on statutory compliance and health and safety obligations. Advised on regulatory requirements for a telecommunications product launch, reviewing marketing materials for compliance and coordinating with government stakeholders on network access and pricing obligations. Supported Federal Court proceedings in AGL Energy Limited v Greenpeace Australia Pacific Limited, conducting case law research on Westlaw and preparing briefing materials for senior counsel.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">Jun 2020 – Nov 2020</p>
+        <p class="exp-org">KPMG Australia × USYD</p>
+        <p class="exp-location">Australia</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-role">Data Security and Privacy Analyst</p>
+        <p class="exp-desc">Conducted privacy compliance gap analysis under the Australian Privacy Act and GDPR, identifying audit findings and recommending remediation steps for cross-border data flows. Researched international data protection regimes and advised on cross-border compliance implications. Contributed to the development of practical privacy governance guidance for commercial clients.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <p class="exp-date">Jan 2020 – May 2020</p>
+        <p class="exp-org">Arts Law Centre of Australia</p>
+        <p class="exp-location">Australia</p>
+      </div>
+      <div class="exp-content">
+        <p class="exp-role">Student Volunteer</p>
+        <p class="exp-desc">Served as first point of contact at Australia's national community legal centre for the arts, taking instructions from artists including low-income and Aboriginal clients. Conducted legal research supporting solicitors' advice to visual artists, musicians, and other creative practitioners. Attended client advice sessions as note-taker, producing file notes that supported solicitors' ongoing advice and insurance compliance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMISSIONS -->
+  <section id="admissions">
+    <div class="section-header">
+      <span class="section-label">Admissions</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="prose-section">
+      <div></div>
+      <div class="prose-entries">
+        <div class="prose-entry">
+          <p class="prose-title">Certificate of Qualification</p>
+          <p class="prose-sub">Federation of Law Societies of Canada · issued in 2025</p>
+        </div>
+        <div class="prose-entry">
+          <p class="prose-title">Lawyer of the High Court of Australia</p>
+          <p class="prose-sub">admitted in 2022</p>
+        </div>
+        <div class="prose-entry">
+          <p class="prose-title">Lawyer of the Supreme Court of New South Wales</p>
+          <p class="prose-sub">admitted in 2021</p>
+        </div>
+        <div class="prose-entry">
+          <p class="prose-title">Canadian Bar Association</p>
+          <p class="prose-sub">Member</p>
+        </div>
+        <div class="prose-entry">
+          <p class="prose-title">Federation of Asian Canadian Lawyers</p>
+          <p class="prose-sub">Member</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-header">
+      <span class="section-label">Education</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="prose-section">
+      <div></div>
+      <div class="prose-entries">
+        <div class="prose-entry">
+          <p class="prose-title">Juris Doctor</p>
+          <p class="prose-sub">University of Sydney, NSW · Australia</p>
+        </div>
+        <div class="prose-entry">
+          <p class="prose-title">Bachelor of Arts</p>
+          <p class="prose-sub">Simon Fraser University, BC · Canada</p>
+        </div>
+        <div class="prose-entry">
+          <p class="prose-title">Certificate in Legal Studies</p>
+          <p class="prose-sub">Simon Fraser University, BC · Canada</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="section-header">
+      <span class="section-label">Additional Qualifications</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="prose-section">
+      <div></div>
+      <div class="prose-entries">
+        <div class="prose-entry">
+          <p class="prose-title">Ironclad CLM Core Administration</p>
+          <p class="prose-sub">Ironclad · 2025</p>
+        </div>
+        <div class="prose-entry">
+          <p class="prose-title">Google Cybersecurity Specialisation</p>
+          <p class="prose-sub">Coursera · 2023</p>
+        </div>
+        <div class="prose-entry">
+          <p class="prose-title">Google Project Management</p>
+          <p class="prose-sub">Coursera · Professional Certificate · 2022</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WRITING -->
+  <section id="writing">
+    <div class="section-header">
+      <span class="section-label">Writing Samples</span>
+      <div class="section-rule"></div>
+    </div>
+    <p style="font-size: 13px; color: var(--ink-light); margin-bottom: 1.75rem;">The advice letter and plea negotiation letter are practice exercises. Names and identifying details have been redacted.</p>
+
+    <div class="writing-card" style="margin-bottom: 1rem;">
+      <div class="writing-left">
+        <svg class="writing-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="6" fill="#F2F5F2"/>
+          <rect x="10" y="8" width="20" height="26" rx="2" fill="none" stroke="#5C8C6A" stroke-width="1.5"/>
+          <line x1="14" y1="14" x2="26" y2="14" stroke="#5C8C6A" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="14" y1="18" x2="26" y2="18" stroke="#5C8C6A" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="14" y1="22" x2="22" y2="22" stroke="#5C8C6A" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <div class="writing-info">
+          <p class="writing-type">Client Advice Letter</p>
+          <p class="writing-title">Commercial Dispute — Unpaid Goods and Supply Contract</p>
+          <p class="writing-desc">Practice exercise · Assessment of prospects, risk, and next steps</p>
+        </div>
+      </div>
+      <a href="Writing_Sample_2_Advice_Letter.pdf" target="_blank" rel="noopener noreferrer" class="writing-download">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h10v10M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        View PDF
+      </a>
+    </div>
+
+    <div class="writing-card" style="margin-bottom: 1rem;">
+      <div class="writing-left">
+        <svg class="writing-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="6" fill="#F2F5F2"/>
+          <rect x="10" y="8" width="20" height="26" rx="2" fill="none" stroke="#5C8C6A" stroke-width="1.5"/>
+          <line x1="14" y1="14" x2="26" y2="14" stroke="#5C8C6A" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="14" y1="18" x2="26" y2="18" stroke="#5C8C6A" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="14" y1="22" x2="22" y2="22" stroke="#5C8C6A" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <div class="writing-info">
+          <p class="writing-type">Plea Negotiation Letter</p>
+          <p class="writing-title">Proposal for Early Resolution — Armed Robbery and Assault Charges</p>
+          <p class="writing-desc">Practice exercise · Criminal law (New South Wales)</p>
+        </div>
+      </div>
+      <a href="Writing_Sample_3_Plea_negotiation_letter.pdf" target="_blank" rel="noopener noreferrer" class="writing-download">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h10v10M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        View PDF
+      </a>
+    </div>
+
+    <div class="writing-card" style="margin-bottom: 1rem;">
+      <div class="writing-left">
+        <svg class="writing-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="6" fill="#F2F5F2"/>
+          <rect x="10" y="8" width="20" height="26" rx="2" fill="none" stroke="#5C8C6A" stroke-width="1.5"/>
+          <line x1="14" y1="14" x2="26" y2="14" stroke="#5C8C6A" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="14" y1="18" x2="26" y2="18" stroke="#5C8C6A" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="14" y1="22" x2="22" y2="22" stroke="#5C8C6A" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <div class="writing-info">
+          <p class="writing-type">Legal Research Memorandum</p>
+          <p class="writing-title">Procedural and Constitutional Validity of the National Security Law for Hong Kong</p>
+          <p class="writing-desc">Academic · University of Sydney</p>
+        </div>
+      </div>
+      <a href="Writing_Sample_1_NSL.pdf" target="_blank" rel="noopener noreferrer" class="writing-download">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h10v10M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        View PDF
+      </a>
+    </div>
+
+    <div class="writing-card">
+      <div class="writing-left">
+        <svg class="writing-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="6" fill="#F2F5F2"/>
+          <rect x="10" y="8" width="20" height="26" rx="2" fill="none" stroke="#5C8C6A" stroke-width="1.5"/>
+          <line x1="14" y1="14" x2="26" y2="14" stroke="#5C8C6A" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="14" y1="18" x2="26" y2="18" stroke="#5C8C6A" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="14" y1="22" x2="22" y2="22" stroke="#5C8C6A" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <div class="writing-info">
+          <p class="writing-type">Collaborative Research Report</p>
+          <p class="writing-title">Privacy and Consent in the Age of Big Data</p>
+          <p class="writing-desc">Co-authored · University of Sydney · Responsible for legal analysis and comparative framework research (Australian Privacy Act and GDPR)</p>
+        </div>
+      </div>
+      <a href="Writing_Sample_4_Privacy_and_Consent_Report.pdf" target="_blank" rel="noopener noreferrer" class="writing-download">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2h10v10M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        View PDF
+      </a>
+    </div>
+  </section>
+
+  <!-- SKILLS & LANGUAGES -->
+  <section id="skills">
+    <div class="section-header">
+      <span class="section-label">Skills</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="prose-section">
+      <div></div>
+      <div class="prose-entries">
+        <div class="prose-entry">
+          <p class="prose-title">Legal Software</p>
+          <p class="prose-sub">Ironclad · Clio · Westlaw · Nexis Advance · CanLII</p>
+        </div>
+        <div class="prose-entry">
+          <p class="prose-title">Data &amp; Analytics</p>
+          <p class="prose-sub">SQL · Salesforce · Jira · Asana</p>
+        </div>
+        <div class="prose-entry">
+          <p class="prose-title">Productivity &amp; Collaboration</p>
+          <p class="prose-sub">Microsoft Office · Google Workspace</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section id="languages">
+    <div class="section-header">
+      <span class="section-label">Languages</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="prose-section">
+      <div></div>
+      <div class="prose-entries">
+        <div class="prose-entry">
+          <p class="prose-title">English</p>
+          <p class="prose-sub">Native</p>
+        </div>
+        <div class="prose-entry">
+          <p class="prose-title">Cantonese</p>
+          <p class="prose-sub">Oral proficiency</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header">
+      <span class="section-label">Contact</span>
+      <div class="section-rule"></div>
+    </div>
+    <div class="contact-item" style="max-width: 320px;">
+      <p class="contact-label">Email</p>
+      <p class="contact-value"><a href="mailto:kelvinkmyeung@gmail.com">kelvinkmyeung@gmail.com</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Kelvin Yeung · Australian-qualified lawyer</span>
+</footer>
+
+</body>
+</html>
